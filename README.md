@@ -1,30 +1,44 @@
-# Istruzioni
-**Scrivere il programma**
-- Aprire il file Esercizio.java e modificare il contenuto
+# Esercizio: Pila e Palindromi
 
-**Eseguire il programma**
-- Aprire il file Esercizio.java
-- Selezionare l'icona "run" e poi "run Java"<br/>
-<img alt="run" src="_doc/run.png" width="35%" /><br/>
-- aprire TERMINAL per controllare il risultato
+## Parte 1 — Classe `Pila`
 
-**Consegnare su classroom**
-- [Source Control] sulla sinistra
-- **scrivere il messaggio** "Consegna" **nella casella di testo Message**
-- [Commit & Push] dal pulsante dropdown
-<br/><img alt="commit" src="_doc/commit.png" width="60%" /><br/>
-- **Copiare il link di Esercizio.java e consegnarlo su classroom**
-<br/><img alt="share" src="_doc/share.png" width="70%" /><br/>
+Creare un nuovo file **Pila.java** e implementare la classe generica `Pila<T>` con i seguenti metodi:
 
+| Metodo | Descrizione |
+|---|---|
+| `public boolean isEmpty()` | Restituisce `true` se la pila è vuota, `false` altrimenti |
+| `public void push(T dato)` | Inserisce un elemento in cima alla pila |
+| `public T pop()` | Rimuove e restituisce l'elemento in cima alla pila |
+| `public T peek()` | Restituisce l'elemento in cima alla pila senza rimuoverlo |
+| `public int size()` | Restituisce il numero di elementi presenti nella pila |
+| `public String toString()` | Restituisce una rappresentazione testuale della pila |
 
-**Prof, ho un problema...**
-- Non riesco ad eseguire il programma, ottengo un errore del tipo "non trovo il file launch.json"
-   - Riaprire il compito dal link ricevuto (ad es. da Google Classroom)
-   - Attendere che l'ambiente abbia terminato il caricamento completo
-   - Eseguire il programma
-- La consegna risulta "appesa", senza procedere:
-   - non è stato inserito alcun testo nella la casella Message.
-   - Chiudere la finestra "COMMIT_EDITMSG", scrivere "Consegna" nella casella Message, premere il pulsante [Commit & Push]
-- Per la consegna compare il pulsante [Synch Changes] al posto di [Commit]
-   - digitare su TERMINAL il comando: git config pull.rebase false
-   - Premere il pulsante [Synch Changes]
+## Parte 2 — Programma principale
+
+In **Esercizio.java** scrivere un programma che:
+
+1. Chiede all'utente di inserire parole da tastiera
+2. L'utente continua a inserire parole finché non digita **"x"**
+3. Per ogni parola inserita, controllare se è **palindroma** utilizzando la classe `Pila`
+4. Stampare a video se la parola è palindroma oppure no
+
+### Esempio di esecuzione
+
+```
+Inserisci una parola (x per uscire): anna
+"anna" è palindroma!
+
+Inserisci una parola (x per uscire): ciao
+"ciao" NON è palindroma.
+
+Inserisci una parola (x per uscire): radar
+"radar" è palindroma!
+
+Inserisci una parola (x per uscire): x
+Programma terminato.
+```
+
+### Suggerimento
+
+Una parola è **palindroma** se si legge allo stesso modo da sinistra a destra e da destra a sinistra (es. *anna*, *radar*, *livil*).  
+Per verificarlo con la Pila: inserire (`push`) ogni carattere della parola nella pila, poi estrarre (`pop`) i caratteri uno a uno per ricostruire la parola al contrario e confrontarla con l'originale.
